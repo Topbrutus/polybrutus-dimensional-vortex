@@ -1,0 +1,427 @@
+{
+  "title": "PolyBrutus Infinity \u2014 10 polyhedron signature tests",
+  "method": "Combinatorial face lists; edges derived from consecutive face vertices; no metric coordinates inferred.",
+  "count": 10,
+  "passed": 10,
+  "results": [
+    {
+      "name": "Tetrahedron",
+      "V": 4,
+      "E": 6,
+      "F": 4,
+      "p": 3,
+      "q": 3,
+      "face_vertex_count_distribution": {
+        "3": 4
+      },
+      "faces_per_vertex_distribution": {
+        "3": 4
+      },
+      "vertex_degree_distribution": {
+        "3": 4
+      },
+      "checks": {
+        "euler_V-E+F": 2,
+        "euler_sphere": true,
+        "face_edge_incidence_sum": 12,
+        "equals_2E": true,
+        "vertex_face_incidence_sum": 12,
+        "incidence_sums_match": true,
+        "p_uniform": true,
+        "q_uniform": true,
+        "uniform_pF_equals_2E": true,
+        "uniform_qV_equals_2E": true
+      },
+      "note": "Platonic; p and q constant"
+    },
+    {
+      "name": "Cube",
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "p": 4,
+      "q": 3,
+      "face_vertex_count_distribution": {
+        "4": 6
+      },
+      "faces_per_vertex_distribution": {
+        "3": 8
+      },
+      "vertex_degree_distribution": {
+        "3": 8
+      },
+      "checks": {
+        "euler_V-E+F": 2,
+        "euler_sphere": true,
+        "face_edge_incidence_sum": 24,
+        "equals_2E": true,
+        "vertex_face_incidence_sum": 24,
+        "incidence_sums_match": true,
+        "p_uniform": true,
+        "q_uniform": true,
+        "uniform_pF_equals_2E": true,
+        "uniform_qV_equals_2E": true
+      },
+      "note": "Platonic; p and q constant"
+    },
+    {
+      "name": "Rectangular box (non-cube)",
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "p": 4,
+      "q": 3,
+      "face_vertex_count_distribution": {
+        "4": 6
+      },
+      "faces_per_vertex_distribution": {
+        "3": 8
+      },
+      "vertex_degree_distribution": {
+        "3": 8
+      },
+      "checks": {
+        "euler_V-E+F": 2,
+        "euler_sphere": true,
+        "face_edge_incidence_sum": 24,
+        "equals_2E": true,
+        "vertex_face_incidence_sum": 24,
+        "incidence_sums_match": true,
+        "p_uniform": true,
+        "q_uniform": true,
+        "uniform_pF_equals_2E": true,
+        "uniform_qV_equals_2E": true
+      },
+      "note": "Same incidence signature as cube; metric geometry differs"
+    },
+    {
+      "name": "Octahedron",
+      "V": 6,
+      "E": 12,
+      "F": 8,
+      "p": 3,
+      "q": 4,
+      "face_vertex_count_distribution": {
+        "3": 8
+      },
+      "faces_per_vertex_distribution": {
+        "4": 6
+      },
+      "vertex_degree_distribution": {
+        "4": 6
+      },
+      "checks": {
+        "euler_V-E+F": 2,
+        "euler_sphere": true,
+        "face_edge_incidence_sum": 24,
+        "equals_2E": true,
+        "vertex_face_incidence_sum": 24,
+        "incidence_sums_match": true,
+        "p_uniform": true,
+        "q_uniform": true,
+        "uniform_pF_equals_2E": true,
+        "uniform_qV_equals_2E": true
+      },
+      "note": "Platonic; p and q constant"
+    },
+    {
+      "name": "Triangular prism",
+      "V": 6,
+      "E": 9,
+      "F": 5,
+      "p": null,
+      "q": 3,
+      "face_vertex_count_distribution": {
+        "3": 2,
+        "4": 3
+      },
+      "faces_per_vertex_distribution": {
+        "3": 6
+      },
+      "vertex_degree_distribution": {
+        "3": 6
+      },
+      "checks": {
+        "euler_V-E+F": 2,
+        "euler_sphere": true,
+        "face_edge_incidence_sum": 18,
+        "equals_2E": true,
+        "vertex_face_incidence_sum": 18,
+        "incidence_sums_match": true,
+        "p_uniform": false,
+        "q_uniform": true,
+        "uniform_pF_equals_2E": null,
+        "uniform_qV_equals_2E": true
+      },
+      "note": "Two triangles and three quadrilaterals"
+    },
+    {
+      "name": "Irregular-base heptagonal prism",
+      "V": 14,
+      "E": 21,
+      "F": 9,
+      "p": null,
+      "q": 3,
+      "face_vertex_count_distribution": {
+        "4": 7,
+        "7": 2
+      },
+      "faces_per_vertex_distribution": {
+        "3": 14
+      },
+      "vertex_degree_distribution": {
+        "3": 14
+      },
+      "checks": {
+        "euler_V-E+F": 2,
+        "euler_sphere": true,
+        "face_edge_incidence_sum": 42,
+        "equals_2E": true,
+        "vertex_face_incidence_sum": 42,
+        "incidence_sums_match": true,
+        "p_uniform": false,
+        "q_uniform": true,
+        "uniform_pF_equals_2E": null,
+        "uniform_qV_equals_2E": true
+      },
+      "note": "Combinatorial prism; base geometry may have unequal sides"
+    },
+    {
+      "name": "Square pyramid",
+      "V": 5,
+      "E": 8,
+      "F": 5,
+      "p": null,
+      "q": null,
+      "face_vertex_count_distribution": {
+        "3": 4,
+        "4": 1
+      },
+      "faces_per_vertex_distribution": {
+        "3": 4,
+        "4": 1
+      },
+      "vertex_degree_distribution": {
+        "3": 4,
+        "4": 1
+      },
+      "checks": {
+        "euler_V-E+F": 2,
+        "euler_sphere": true,
+        "face_edge_incidence_sum": 16,
+        "equals_2E": true,
+        "vertex_face_incidence_sum": 16,
+        "incidence_sums_match": true,
+        "p_uniform": false,
+        "q_uniform": false,
+        "uniform_pF_equals_2E": null,
+        "uniform_qV_equals_2E": null
+      },
+      "note": "Vertex incidence is not uniform"
+    },
+    {
+      "name": "Pentagonal bipyramid",
+      "V": 7,
+      "E": 15,
+      "F": 10,
+      "p": 3,
+      "q": null,
+      "face_vertex_count_distribution": {
+        "3": 10
+      },
+      "faces_per_vertex_distribution": {
+        "4": 5,
+        "5": 2
+      },
+      "vertex_degree_distribution": {
+        "4": 5,
+        "5": 2
+      },
+      "checks": {
+        "euler_V-E+F": 2,
+        "euler_sphere": true,
+        "face_edge_incidence_sum": 30,
+        "equals_2E": true,
+        "vertex_face_incidence_sum": 30,
+        "incidence_sums_match": true,
+        "p_uniform": true,
+        "q_uniform": false,
+        "uniform_pF_equals_2E": true,
+        "uniform_qV_equals_2E": null
+      },
+      "note": "Vertex incidence is not uniform"
+    },
+    {
+      "name": "Pentagonal antiprism",
+      "V": 10,
+      "E": 20,
+      "F": 12,
+      "p": null,
+      "q": 4,
+      "face_vertex_count_distribution": {
+        "3": 10,
+        "5": 2
+      },
+      "faces_per_vertex_distribution": {
+        "4": 10
+      },
+      "vertex_degree_distribution": {
+        "4": 10
+      },
+      "checks": {
+        "euler_V-E+F": 2,
+        "euler_sphere": true,
+        "face_edge_incidence_sum": 40,
+        "equals_2E": true,
+        "vertex_face_incidence_sum": 40,
+        "incidence_sums_match": true,
+        "p_uniform": false,
+        "q_uniform": true,
+        "uniform_pF_equals_2E": null,
+        "uniform_qV_equals_2E": true
+      },
+      "note": "Two pentagons and ten triangles"
+    },
+    {
+      "name": "Truncated tetrahedron",
+      "V": 12,
+      "E": 18,
+      "F": 8,
+      "p": null,
+      "q": 3,
+      "face_vertex_count_distribution": {
+        "3": 4,
+        "6": 4
+      },
+      "faces_per_vertex_distribution": {
+        "3": 12
+      },
+      "vertex_degree_distribution": {
+        "3": 12
+      },
+      "checks": {
+        "euler_V-E+F": 2,
+        "euler_sphere": true,
+        "face_edge_incidence_sum": 36,
+        "equals_2E": true,
+        "vertex_face_incidence_sum": 36,
+        "incidence_sums_match": true,
+        "p_uniform": false,
+        "q_uniform": true,
+        "uniform_pF_equals_2E": null,
+        "uniform_qV_equals_2E": true
+      },
+      "note": "Four triangles and four hexagons"
+    }
+  ],
+  "metric_counterexample": {
+    "cube_edge_squared_length_distribution": {
+      "1": 12
+    },
+    "rectangular_box_edge_squared_length_distribution": {
+      "1": 4,
+      "4": 4,
+      "9": 4
+    },
+    "same_V_E_F_p_q": true,
+    "lesson": "Identical V,E,F,p,q and face incidence can coexist with different metric edge lengths."
+  },
+  "irregular_heptagon_base": {
+    "coordinates_in_boundary_order": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        9
+      ],
+      [
+        4,
+        16
+      ],
+      [
+        5,
+        25
+      ],
+      [
+        6,
+        36
+      ]
+    ],
+    "side_squared_lengths_in_boundary_order": [
+      2,
+      10,
+      26,
+      50,
+      82,
+      122,
+      1332
+    ],
+    "all_sides_different": true
+  },
+  "uniform_pq_formula": {
+    "assumptions": "Closed convex polyhedron; every face has p vertices; exactly q faces meet at every vertex.",
+    "relations": "pF=2E; qV=2E; V-E+F=2",
+    "derived": "den=2p+2q-pq; V=4p/den; E=2pq/den; F=4q/den",
+    "valid_test_predictions": [
+      {
+        "name": "Tetrahedron",
+        "p": 3,
+        "q": 3,
+        "denominator": 3,
+        "predicted": {
+          "V": 4,
+          "E": 6,
+          "F": 4
+        },
+        "matches_observed": true
+      },
+      {
+        "name": "Cube",
+        "p": 4,
+        "q": 3,
+        "denominator": 2,
+        "predicted": {
+          "V": 8,
+          "E": 12,
+          "F": 6
+        },
+        "matches_observed": true
+      },
+      {
+        "name": "Rectangular box (non-cube)",
+        "p": 4,
+        "q": 3,
+        "denominator": 2,
+        "predicted": {
+          "V": 8,
+          "E": 12,
+          "F": 6
+        },
+        "matches_observed": true
+      },
+      {
+        "name": "Octahedron",
+        "p": 3,
+        "q": 4,
+        "denominator": 2,
+        "predicted": {
+          "V": 6,
+          "E": 12,
+          "F": 8
+        },
+        "matches_observed": true
+      }
+    ],
+    "condition": "denominator must be positive for a finite convex spherical case"
+  }
+}

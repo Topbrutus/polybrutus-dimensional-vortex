@@ -1,0 +1,231 @@
+{
+  "status": "PASS",
+  "tested_solids": 10,
+  "tests": "10 closed-boundary meshes; vertex-link checks; explicit adjacency; face angles and areas; pairwise distance and Gram matrices; uniform p,q formula; cube-vs-box metric distinction; D4-D6 product f-vectors; per-axis heights; non-manifold pinch rejection",
+  "results": [
+    {
+      "name": "Tetrahedron",
+      "V": 4,
+      "E": 6,
+      "F": 4,
+      "p": 3,
+      "q": 3,
+      "p_distribution": {
+        "3": 4
+      },
+      "q_distribution": {
+        "3": 4
+      },
+      "euler": 2,
+      "edge_manifold": true,
+      "convexity_candidate": null
+    },
+    {
+      "name": "Cube",
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "p": 4,
+      "q": 3,
+      "p_distribution": {
+        "4": 6
+      },
+      "q_distribution": {
+        "3": 8
+      },
+      "euler": 2,
+      "edge_manifold": true,
+      "convexity_candidate": true
+    },
+    {
+      "name": "Rectangular box",
+      "V": 8,
+      "E": 12,
+      "F": 6,
+      "p": 4,
+      "q": 3,
+      "p_distribution": {
+        "4": 6
+      },
+      "q_distribution": {
+        "3": 8
+      },
+      "euler": 2,
+      "edge_manifold": true,
+      "convexity_candidate": true
+    },
+    {
+      "name": "Octahedron",
+      "V": 6,
+      "E": 12,
+      "F": 8,
+      "p": 3,
+      "q": 4,
+      "p_distribution": {
+        "3": 8
+      },
+      "q_distribution": {
+        "4": 6
+      },
+      "euler": 2,
+      "edge_manifold": true,
+      "convexity_candidate": null
+    },
+    {
+      "name": "Triangular prism",
+      "V": 6,
+      "E": 9,
+      "F": 5,
+      "p": null,
+      "q": 3,
+      "p_distribution": {
+        "3": 2,
+        "4": 3
+      },
+      "q_distribution": {
+        "3": 6
+      },
+      "euler": 2,
+      "edge_manifold": true,
+      "convexity_candidate": null
+    },
+    {
+      "name": "Irregular heptagonal prism",
+      "V": 14,
+      "E": 21,
+      "F": 9,
+      "p": null,
+      "q": 3,
+      "p_distribution": {
+        "4": 7,
+        "7": 2
+      },
+      "q_distribution": {
+        "3": 14
+      },
+      "euler": 2,
+      "edge_manifold": true,
+      "convexity_candidate": true
+    },
+    {
+      "name": "Square pyramid",
+      "V": 5,
+      "E": 8,
+      "F": 5,
+      "p": null,
+      "q": null,
+      "p_distribution": {
+        "3": 4,
+        "4": 1
+      },
+      "q_distribution": {
+        "3": 4,
+        "4": 1
+      },
+      "euler": 2,
+      "edge_manifold": true,
+      "convexity_candidate": null
+    },
+    {
+      "name": "Pentagonal bipyramid",
+      "V": 7,
+      "E": 15,
+      "F": 10,
+      "p": 3,
+      "q": null,
+      "p_distribution": {
+        "3": 10
+      },
+      "q_distribution": {
+        "4": 5,
+        "5": 2
+      },
+      "euler": 2,
+      "edge_manifold": true,
+      "convexity_candidate": null
+    },
+    {
+      "name": "Pentagonal antiprism",
+      "V": 10,
+      "E": 20,
+      "F": 12,
+      "p": null,
+      "q": 4,
+      "p_distribution": {
+        "3": 10,
+        "5": 2
+      },
+      "q_distribution": {
+        "4": 10
+      },
+      "euler": 2,
+      "edge_manifold": true,
+      "convexity_candidate": null
+    },
+    {
+      "name": "Truncated tetrahedron",
+      "V": 12,
+      "E": 18,
+      "F": 8,
+      "p": null,
+      "q": 3,
+      "p_distribution": {
+        "3": 4,
+        "6": 4
+      },
+      "q_distribution": {
+        "3": 12
+      },
+      "euler": 2,
+      "edge_manifold": true,
+      "convexity_candidate": null
+    }
+  ],
+  "product_f_vectors_cube_D4_D6": {
+    "1": [
+      16,
+      32,
+      24,
+      8
+    ],
+    "2": [
+      32,
+      80,
+      80,
+      40,
+      10
+    ],
+    "3": [
+      64,
+      192,
+      240,
+      160,
+      60,
+      12
+    ]
+  },
+  "irregular_heptagon_edge_squared_length_distribution": {
+    "1.0": 7,
+    "2.0": 2,
+    "10.0": 2,
+    "26.0": 2,
+    "50.0": 2,
+    "82.0": 2,
+    "122.0": 2,
+    "1332.0": 2
+  },
+  "per_axis_height_test": {
+    "heights": [
+      1,
+      2,
+      3
+    ],
+    "distance_last_axis_squared": 9.0,
+    "distance_all_changes_squared": 17.0
+  },
+  "nonmanifold_pinch_rejection": {
+    "edge_incidence_two_faces": true,
+    "vertex_links_are_cycles": false,
+    "closed_2_manifold_candidate": false
+  }
+}

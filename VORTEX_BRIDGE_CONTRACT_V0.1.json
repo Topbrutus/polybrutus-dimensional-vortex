@@ -1,0 +1,555 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:polybrutus:omega-vortex:contract:0.1",
+  "title": "PolyBrutus Omega Vortex Registry Contract",
+  "description": "Machine-readable contract for versioned geometric nodes, bridge certificates and vortex cycle audits. This schema validates record shape, not mathematical correctness.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/node"
+    },
+    {
+      "$ref": "#/$defs/bridge"
+    },
+    {
+      "$ref": "#/$defs/cycle"
+    }
+  ],
+  "$defs": {
+    "provenance": {
+      "type": "object",
+      "required": [
+        "source",
+        "engine",
+        "engine_version",
+        "created_at",
+        "source_sha256"
+      ],
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "engine": {
+          "type": "string",
+          "minLength": 1
+        },
+        "engine_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "method": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "node": {
+      "type": "object",
+      "required": [
+        "record_type",
+        "schema_version",
+        "node_id",
+        "family_id",
+        "object_id",
+        "intrinsic_dimension",
+        "ambient_dimension",
+        "generator",
+        "representation_mode",
+        "temporal_state",
+        "provenance"
+      ],
+      "properties": {
+        "record_type": {
+          "const": "node"
+        },
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "node_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "family_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "object_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "intrinsic_dimension": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "ambient_dimension": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "target_dimension": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "generator": {
+          "type": "object",
+          "required": [
+            "name",
+            "version",
+            "mode"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "mode": {
+              "type": "string",
+              "minLength": 1
+            },
+            "parameters": {
+              "type": "object"
+            }
+          },
+          "additionalProperties": false
+        },
+        "representation_mode": {
+          "enum": [
+            "EXPLICIT",
+            "SYMBOLIC",
+            "MIXED"
+          ]
+        },
+        "topology_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "geometry_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "temporal_state": {
+          "enum": [
+            "OBSERVED",
+            "HISTORICAL",
+            "HYPOTHETICAL",
+            "PREDICTED"
+          ]
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "extensions": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "bridge": {
+      "type": "object",
+      "required": [
+        "record_type",
+        "schema_version",
+        "bridge_id",
+        "source_node_id",
+        "target_node_id",
+        "bridge_type",
+        "correspondence",
+        "metrics",
+        "reversibility",
+        "status",
+        "provenance",
+        "evidence"
+      ],
+      "properties": {
+        "record_type": {
+          "const": "bridge"
+        },
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "bridge_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_node_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target_node_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bridge_type": {
+          "enum": [
+            "COMBINATORIAL_ISOMORPHISM",
+            "INCIDENCE_EMBEDDING",
+            "PARTIAL_CORRESPONDENCE",
+            "METRIC_ALIGNMENT",
+            "PRODUCT_EXTENSION",
+            "HYBRID"
+          ]
+        },
+        "correspondence": {
+          "type": "object",
+          "required": [
+            "relation_kind",
+            "mapping_ref",
+            "source_domain",
+            "target_domain"
+          ],
+          "properties": {
+            "relation_kind": {
+              "enum": [
+                "BIJECTION",
+                "INJECTION",
+                "PARTIAL_FUNCTION",
+                "MANY_TO_MANY_RELATION"
+              ]
+            },
+            "mapping_ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_domain": {
+              "type": "string",
+              "minLength": 1
+            },
+            "target_domain": {
+              "type": "string",
+              "minLength": 1
+            },
+            "preserves_incidence": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "reflects_incidence": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "metrics": {
+          "type": "object",
+          "required": [
+            "source_coverage",
+            "target_coverage",
+            "incidence_preservation",
+            "metric_residual",
+            "dimension_delta",
+            "invariant_deltas",
+            "metric_status"
+          ],
+          "properties": {
+            "source_coverage": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "target_coverage": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "incidence_preservation": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "metric_residual": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "dimension_delta": {
+              "type": "integer"
+            },
+            "scale_factor": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "exclusiveMinimum": 0
+            },
+            "invariant_deltas": {
+              "type": "object",
+              "additionalProperties": {
+                "type": [
+                  "number",
+                  "integer",
+                  "string",
+                  "boolean",
+                  "null"
+                ]
+              }
+            },
+            "metric_status": {
+              "enum": [
+                "MEASURED",
+                "NOT_MEASURED",
+                "NOT_COMPARABLE",
+                "SYMBOLIC_ONLY"
+              ]
+            },
+            "tolerance": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "units": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "reversibility": {
+          "type": "object",
+          "required": [
+            "status",
+            "inverse_ref"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "REVERSIBLE_EXACT",
+                "REVERSIBLE_SUR_SOUS_ENSEMBLE",
+                "LOSSY",
+                "NOT_ESTABLISHED"
+              ]
+            },
+            "inverse_ref": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "reconstruction_payload_ref": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "declared_domain": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "status": {
+          "enum": [
+            "CANDIDATE",
+            "VALIDATED",
+            "REJECTED",
+            "INCONCLUSIVE"
+          ]
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "evidence_type",
+              "reference",
+              "sha256"
+            ],
+            "properties": {
+              "evidence_type": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reference": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-fA-F0-9]{64}$"
+              },
+              "description": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "extensions": {
+          "type": "object"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "reversibility": {
+                "properties": {
+                  "status": {
+                    "const": "REVERSIBLE_EXACT"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "reversibility": {
+                "properties": {
+                  "inverse_ref": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "cycle": {
+      "type": "object",
+      "required": [
+        "record_type",
+        "schema_version",
+        "cycle_id",
+        "node_ids",
+        "bridge_ids",
+        "closure_status",
+        "domain_coverage",
+        "invariant_residuals",
+        "provenance",
+        "evidence"
+      ],
+      "properties": {
+        "record_type": {
+          "const": "cycle"
+        },
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "cycle_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "node_ids": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "bridge_ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "closure_status": {
+          "enum": [
+            "EXACT_CLOSURE",
+            "INVARIANT_CLOSURE",
+            "NON_CLOSED",
+            "INCONCLUSIVE"
+          ]
+        },
+        "domain_coverage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "invariant_residuals": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "tolerance": {
+          "type": "number",
+          "minimum": 0
+        },
+        "composed_transform_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "extensions": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
