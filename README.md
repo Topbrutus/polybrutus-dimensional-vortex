@@ -59,6 +59,10 @@ The module uses the Python standard library. The optional jsonschema package ena
 - docs/DIMENSIONAL_VORTEX_SPEC_V0.1.md â€” full French mathematical and architectural specification.
 - docs/README_VORTEX_REGISTRY_V0.1.md â€” registry usage guide.
 
+## Zenodo record
+
+DOI: 10.5281/zenodo.24864948 — https://doi.org/10.5281/zenodo.24864948 (published 2026-12-05).
+
 ## License
 
 Code: MIT (LICENSE). Scientific documentation and registry data: CC BY 4.0 (LICENSE-DOCS).
