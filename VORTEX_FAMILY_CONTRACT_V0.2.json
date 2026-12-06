@@ -1,0 +1,343 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:polybrutus:vortex:families:0.2",
+  "title": "PolyBrutus Vortex symbolic family and product bridge records",
+  "description": "Additive schema; Phase A records retain their v0.1 contract. Cross-field constraints and mathematical checks require the Python verifier.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/family"
+    },
+    {
+      "$ref": "#/$defs/product_bridge"
+    }
+  ],
+  "$defs": {
+    "family": {
+      "type": "object",
+      "required": [
+        "schema",
+        "object_id",
+        "family",
+        "intrinsic_dimension",
+        "ambient_dimension",
+        "target_dimension",
+        "parameters",
+        "domain",
+        "representation",
+        "source_refs",
+        "metrics",
+        "status",
+        "descriptor_sha256"
+      ],
+      "properties": {
+        "schema": {
+          "const": "polybrutus-vortex-family-v0.2"
+        },
+        "object_id": {
+          "type": "string",
+          "pattern": "^obj-[0-9a-f]{64}$"
+        },
+        "family": {
+          "enum": [
+            "cube",
+            "polygon_product",
+            "infinity",
+            "universal",
+            "omega"
+          ]
+        },
+        "intrinsic_dimension": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "ambient_dimension": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "target_dimension": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "parameters": {
+          "type": "object"
+        },
+        "domain": {
+          "type": "object",
+          "required": [
+            "mathematical_min",
+            "mathematical_max",
+            "executable_max",
+            "method"
+          ],
+          "properties": {
+            "mathematical_min": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "mathematical_max": {
+              "type": "null"
+            },
+            "executable_max": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "method": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "representation": {
+          "const": "SYMBOLIC"
+        },
+        "source_refs": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": [
+              "file",
+              "sha256"
+            ],
+            "properties": {
+              "file": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "metrics": {
+          "type": "object"
+        },
+        "status": {
+          "const": "GENERATED_NOT_BRIDGE_CERTIFIED"
+        },
+        "descriptor_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "family": {
+                "const": "cube"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "intrinsic_dimension": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "family": {
+                "const": "polygon_product"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "intrinsic_dimension": {
+                "type": "integer",
+                "minimum": 2
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "family": {
+                "const": "infinity"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "intrinsic_dimension": {
+                "type": "integer",
+                "minimum": 3,
+                "maximum": 1000
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "family": {
+                "const": "universal"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "intrinsic_dimension": {
+                "type": "integer",
+                "minimum": 3,
+                "maximum": 1000
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "family": {
+                "const": "omega"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "intrinsic_dimension": {
+                "type": "integer",
+                "minimum": 7
+              }
+            }
+          }
+        }
+      ]
+    },
+    "product_bridge": {
+      "type": "object",
+      "required": [
+        "schema",
+        "family",
+        "source_object_id",
+        "target_object_id",
+        "source_dimension",
+        "target_dimension",
+        "parameters",
+        "added_axes",
+        "forward",
+        "reverse",
+        "metric_residual_squared",
+        "source_coverage",
+        "target_vertex_coverage",
+        "inverse_scope",
+        "status",
+        "source_refs",
+        "descriptor_sha256"
+      ],
+      "properties": {
+        "schema": {
+          "const": "polybrutus-vortex-product-bridge-v0.2"
+        },
+        "family": {
+          "enum": [
+            "cube",
+            "polygon_product"
+          ]
+        },
+        "source_object_id": {
+          "type": "string",
+          "pattern": "^obj-[0-9a-f]{64}$"
+        },
+        "target_object_id": {
+          "type": "string",
+          "pattern": "^obj-[0-9a-f]{64}$"
+        },
+        "source_dimension": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "target_dimension": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "parameters": {
+          "type": "object"
+        },
+        "added_axes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "forward": {
+          "const": "append_zero_bits"
+        },
+        "reverse": {
+          "const": "drop_added_bits_on_image"
+        },
+        "metric_residual_squared": {
+          "const": "0"
+        },
+        "source_coverage": {
+          "const": "1"
+        },
+        "target_vertex_coverage": {
+          "type": "object",
+          "required": [
+            "numerator",
+            "denominator_power_of_two"
+          ],
+          "properties": {
+            "numerator": {
+              "const": 1
+            },
+            "denominator_power_of_two": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "inverse_scope": {
+          "const": "IMAGE_ONLY"
+        },
+        "status": {
+          "const": "PROVEN_BY_CONSTRUCTION"
+        },
+        "source_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "file",
+              "sha256"
+            ],
+            "properties": {
+              "file": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "descriptor_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
