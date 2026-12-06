@@ -1,68 +1,69 @@
-﻿# PolyBrutus Dimensional Vortex â€” Phase A Registry
+# PolyBrutus Dimensional Vortex
 
-**Version 0.1.0 Â· 5 December 2026 Â· Gabriel St-Pierre**
+**Gabriel St-Pierre | V0.2.0-RC1 | Scientific software candidate**
 
-## Abstract
+The project now provides a parameterized dimensional family, not just a finite D3-D1000 registry.
 
-PolyBrutus Dimensional Vortex is a research framework for recording geometric objects and evaluating typed correspondences between representations that may have different intrinsic dimensions, ambient dimensions, combinatorial structures or metric geometries.
+## Start here: V0.2
 
-The intended pipeline is:
+For every positive integer dimension D, the hypercube family provides a symbolic geometric object. For a convex r-dimensional polytope P and D >= r:
 
-    REGISTER â†’ NORMALIZE â†’ EXTRACT â†’ PROPOSE â†’ EVALUATE â†’ CERTIFY â†’ COMPOSE â†’ AUDIT
+```text
+P_D = P x I^(D-r)
+F_D(t) = F_P(t) (2+t)^(D-r)
+```
 
-A bridge must carry its correspondence type, coverage, metric residual, invariant changes, reversibility status, provenance and reproducible evidence. Multiple candidate paths are retained rather than collapsed into one opaque score.
+The face polynomial includes the full polytope and excludes the empty face. Exact symbolic inclusion bridges preserve distances within the cube and regular polygon product families; the inverse is defined on the image only.
 
-## Release status â€” Phase A only
+| Family | Domain of the included implementation |
+| --- | --- |
+| Cube | D >= 1, factored representation |
+| Regular polygon product | D >= 2, factored representation |
+| Infinity | D3-D1000 |
+| Universal | D3-D1000, numerical convex mesh candidates |
+| Omega | D >= 7, fixed unit-radius seed |
 
-PHASE_A_IMPLEMENTED_AND_VERIFIED
+- [V0.2 scientific specification, proof and reproduction](README_V0.2.md)
+- [Universal dimensional contract](VORTEX_UNIVERSAL_CONTRACT_V0.2.md)
+- [Machine-readable family and bridge schema](VORTEX_FAMILY_CONTRACT_V0.2.json)
+- [Recorded laboratory verification](RELEASE_VERIFICATION_V0.2.md)
 
-Implemented and included:
-- deterministic canonical node and object identifiers;
-- source adapters for Infinity JSONL, Universal reports and raw mesh JSON;
-- separate intrinsic, ambient and target dimensions;
-- SHA-256 provenance and evidence references;
-- append-only JSONL registry with idempotent imports;
-- duplicate-ID conflict detection and atomic replacement after validation;
-- JSON Schema Draft 2020-12 contract;
-- 1,002 registered nodes in the included snapshot.
+## Reproduce from GitHub
 
-Not implemented in this release: bridge discovery, bridge scoring, path composition, Vortex graph execution and cycle audits. The framework does not claim that a transition engine is already complete.
+Python 3.12 was used for the recorded Windows tests. Install the declared dependency in your own environment, then run:
 
-## Verification
+```sh
+python -m pip install -r requirements-v0.2.txt
+python -B verify_vortex_github.py
+```
 
-Python 3.12 was used for the release verification.
+For a read-only source identity check without installing dependencies:
 
-    python -m unittest -v test_vortex_registry
-    python polybrutus_vortex_registry.py verify
-    python polybrutus_vortex_registry.py list --limit 20
+```sh
+python -B verify_vortex_github.py --integrity-only
+```
 
-The Phase A unit suite passed 12/12 tests. The included snapshot contains 998 symbolic Infinity nodes covering D3â€“D1000, two cube nodes and two irregular-heptagonal-prism nodes. The original source result files and example meshes used by the adapters are included under results/ and examples/.
+The verifier checks the immutable RC1 source snapshot (excluding this updated landing page), then runs the historical and V0.2 regression suites and verifies exactly 1,002 unique historical nodes. It supports a GitHub source archive without a .git directory. It reports exact Git blob matches separately from permitted line-ending-only matches. The historical archive SHA-256 manifest is not a manifest of Git-normalized checkout bytes.
 
-The module uses the Python standard library. The optional jsonschema package enables full Draft 2020-12 schema validation.
+Generate a dimension or a symbolic bridge directly:
 
-## Scientific boundaries
+```sh
+python -B polybrutus_vortex_universal.py --family cube --dimension 1
+python -B polybrutus_vortex_universal.py --family polygon_product --sides 7 --height 2 --dimension 1000000000
+python -B polybrutus_vortex_product_bridge.py cube 1 1000000000
+```
 
-- A registry entry is a versioned representation, not proof of a bridge.
-- Equal vertex/edge/face counts do not imply metric equivalence.
-- Intrinsic dimension, ambient dimension and target dimension are distinct.
-- A symbolic D1000 representation is not expanded into an explicit vertex list.
-- A return of selected invariants is not proof of exact geometric identity.
-- The Vortex is a mathematical relation network, not a physical vortex or a claim of physical dimensional travel.
+## Historical Phase A and publication
 
-## Repository layout
+The original 1,002 records, including 998 symbolic D3-D1000 objects, are unchanged. The original Phase A README, its checksum manifest, and the original release state remain available at [the immutable Phase A commit](https://github.com/Topbrutus/polybrutus-dimensional-vortex/tree/61656b278c2bb0958fc3c8a50bae1b6b3818ed52).
 
-- polybrutus_vortex_registry.py â€” Phase A registry and adapters.
-- test_vortex_registry.py â€” 12 unit tests.
-- VORTEX_BRIDGE_CONTRACT_V0.1.json â€” node, bridge and cycle record schema.
-- registry/nodes.jsonl â€” 1,002-node snapshot.
-- results/ and examples/ â€” source artifacts referenced by the snapshot.
-- docs/DIMENSIONAL_VORTEX_SPEC_V0.1.md â€” full French mathematical and architectural specification.
-- docs/README_VORTEX_REGISTRY_V0.1.md â€” registry usage guide.
+- Phase A DOI: [10.5281/zenodo.24864948](https://doi.org/10.5281/zenodo.24864948).
+- Related Omega DOI: [10.5281/zenodo.24859485](https://doi.org/10.5281/zenodo.24859485).
+- V0.2 source candidate: [immutable RC1 commit](https://github.com/Topbrutus/polybrutus-dimensional-vortex/tree/f135a48b6041ea5769a8f36593746e03783ee7f6).
+- V0.2 Zenodo DOI: not assigned; no new Zenodo publication claimed.
 
-## Zenodo record
+The original SHA256SUMS.txt remains a historical archive manifest, including the old README. Do not interpret it as the checksum manifest for this updated landing page. SHA256SUMS_V0.2.txt remains the original RC1 candidate manifest.
 
-DOI: 10.5281/zenodo.24864948 — https://doi.org/10.5281/zenodo.24864948 (published 2026-12-05).
+## Scientific boundaries and license
 
-## License
-
-Code: MIT (LICENSE). Scientific documentation and registry data: CC BY 4.0 (LICENSE-DOCS).
+The Cartesian product construction is classical. This implementation does not enumerate every polytope, certify arbitrary cross-family maps or cycles, or imply physical dimensional travel. Large dimension results are symbolic, not expanded vertex lists. Code: MIT; documentation and data: CC BY 4.0, as documented in the existing license files.
